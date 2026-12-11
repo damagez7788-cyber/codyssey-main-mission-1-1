@@ -50,10 +50,10 @@ IntersectionObserver threshold는 0.2입니다. 애니메이션 줄이기 설정
 
 배포 전 로컬 화면·모바일·어두운 테마를 검증합니다. 공개 배포는 별도 승인 후 저장소의 Settings → Pages에서 브랜치와 경로를 지정하고, 실제 URL 접속을 확인해 아래에 기록합니다.
 
-- GitHub 저장소: 현재 저장소에서 구현 코드와 로컬 검증 기록을 확인할 수 있습니다.
-- 배포 URL: 아직 배포하지 않았습니다.
+- GitHub 저장소: [1-1 코디세이 미션](https://github.com/damagez7788-cyber/codyssey-main-mission-1-1)
+- 배포 URL: [공개 자기소개 페이지](https://damagez7788-cyber.github.io/codyssey-main-mission-1-1/)
 - 화면 및 실행 검증: evidence에 실제 확인한 내용만 기록합니다.
-- 완료 범위: 배포와 필수 화면 확인 전에는 미션 전체 완료로 표시하지 않습니다.
+- 배포 확인: 2026-12-11 GitHub Pages 빌드 성공 및 실제 공개 주소에서 로딩 확인. [제출용 공개 화면](evidence/github-pages-desktop.png)
 
 ## 이해를 확인할 질문
 
