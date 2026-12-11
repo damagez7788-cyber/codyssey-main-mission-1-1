@@ -62,3 +62,21 @@ IntersectionObserver threshold는 0.2입니다. 애니메이션 줄이기 설정
 - localStorage는 언제 읽고 쓰나요?
 - API 요청 실패와 데이터 없음은 어떻게 다른가요?
 - 입력 양식이 성공해도 이메일이 전송되지 않는 이유는 무엇인가요?
+
+## 모바일 우선 배치와 화면 상태
+
+- 실제 뷰포트 설정은 index.html의 <meta name="viewport" content="width=device-width,initial-scale=1">입니다. 작은 화면에서 읽는 순서, 가로 넘침, 손가락 조작을 먼저 해결한 뒤 768px에서 본문을 2열로, 1024px에서 메뉴를 가로로 배치했습니다. 넓은 화면의 규칙은 기본 규칙 위에 추가됩니다.
+- .nav-wrap, nav, .hero-buttons는 한 축의 링크·버튼을 정렬하고 줄바꿈하기 위해 Flex를 사용합니다. .hero, .project-grid, .repo-list는 행과 열을 함께 정하고 카드가 일정 폭에 맞춰 재배치되므로 Grid를 사용합니다. :root의 --font-family와 --font-size-base는 본문 및 상속하는 입력 요소에 적용됩니다.
+- js/app.js의 state가 테마, 모바일 메뉴 열림과 저장소 목록의 phase·카드·메시지·요청 번호를 보관합니다. 버튼 클릭 → applyTheme 또는 setMenu → data-theme·aria-expanded·클래스 갱신. 초기 진입·재시도 → loading → 응답 판정 → success/empty/error → renderRepos가 문구·카드·버튼을 함께 갱신. 요청 번호가 다른 오래된 결과는 건너뜁니다.
+- 내부 앵커는 문서에 click 리스너 한 개를 등록하고 closest로 클릭된 링크를 찾는 이벤트 위임을 사용합니다. 링크가 늘어나도 개별 리스너를 다시 등록할 필요가 없습니다. createRepoCard는 사용자에게 보이는 카드 생성만 맡아 API 로직에서 분리했고, validateContact·repoAddress·apiError는 DOM 없이 시험할 수 있도록 helpers.js에 뒀습니다.
+- 메뉴는 비모달 탐색 영역이라 Tab을 가두지 않습니다. Escape로 닫고 보이는 메뉴 버튼에 포커스를 돌려줍니다. 내부 링크로 이동하면 제목에 포커스를 두고, 폼 제출에 실패하면 첫 오류 필드에 둡니다. 버튼 이름, aria-pressed·aria-expanded·aria-invalid, 상태 알림, focus-visible 링, 동작 줄이기 설정을 확인합니다.
+- 저장 공간이 차단되면 현재 탭의 테마는 계속 사용할 수 있고, 다음 방문에는 저장되지 않는다는 안내를 표시합니다.
+
+| GitHub 연결 상황 | 화면과 다음 행동 |
+| --- | --- |
+| 네트워크 차단 | 연결 확인 후 새로 불러오기 |
+| 10초 초과 | 요청을 취소하고 새로 불러오기 안내 |
+| 403/429 | 사용 한도 관련 안내 후 시간이 지난 뒤 수동 재시도 |
+| 유효한 빈 목록 | 표시할 공개 저장소가 없다는 안내 |
+
+자동 재시도를 생략해 사용 한도를 더 소모하지 않으며, 사용자가 요청 중 재시도 버튼을 연속 누르는 것을 막습니다.
