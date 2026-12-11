@@ -1,0 +1,15 @@
+✔ 빈 입력과 공백만 있는 필드는 각각 오류 (9.9358ms)
+✔ 정상 한국어 이름·이메일·본문 (2.0124ms)
+✔ 이메일 형식과 길이·메시지 길이 제한 (0.6325ms)
+✔ 외부 응답의 링크는 HTTPS GitHub만 허용 (0.5006ms)
+✔ API 오류: 제한·계정없음·일반 실패 안내 (1.3276ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 456.0758
+
+Exit code: 0
