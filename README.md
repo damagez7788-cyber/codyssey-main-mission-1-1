@@ -3,6 +3,80 @@
 코디세이 본과정 **1-1 나를 소개하는 웹페이지 처음부터 만들기** 결과물입니다.
 제출자: 강준권.
 
+## 과제 목표와 확인 위치
+
+과제 목표 6개를 안내문과 같은 순서로 정리했습니다. 각 항목 끝의 **평가자에게 보여줄 곳**에서 관련 코드를 찾을 수 있습니다. 화면 시연에는 [공개 자기소개 페이지](https://damagez7788-cyber.github.io/codyssey-main-mission-1-1/)를 사용합니다.
+
+### 1. HTML 시맨틱 태그를 사용한 이유와 페이지 구조를 나눈 기준
+
+HTML에서 **시맨틱 태그**는 페이지의 각 부분이 어떤 역할을 하는지 알려주는 태그입니다. 예를 들어 `<nav>`는 이동 메뉴, `<main>`은 핵심 본문을 뜻합니다. 이런 태그를 사용하면 코드를 읽는 사람이 페이지 구조를 이해하기 쉽고, 화면 읽기 프로그램을 사용하는 사람도 메뉴와 본문을 쉽게 찾을 수 있습니다.
+
+저는 **화면에서 하는 역할과 내용의 주제**를 기준으로 자기소개 페이지를 구성했습니다. 페이지 상단은 `<header>`, 그 안의 이동 메뉴는 `<nav>`, 자기소개와 프로젝트가 들어가는 핵심 본문은 `<main>`으로 묶었습니다. 본문 안에서는 소개, 배우는 과정, 프로젝트, 연락하기를 **주제별 구역**으로 나누고 각 구역에 `<section>`을 사용했습니다.
+
+프로젝트 구역 안의 현장노트·자재 관리·근무 정산 카드는 각각 `<article>`로 묶었습니다. **`<article>`은 따로 떼어 읽어도 내용을 이해할 수 있는 항목 하나**를 나타냅니다. 현장노트 카드에는 제목과 설명이 함께 있어 카드 하나만 봐도 어떤 프로젝트인지 알 수 있습니다. 그래서 프로젝트 전체 구역에는 `<section>`, 개별 프로젝트 카드에는 `<article>`을 사용했습니다.
+
+**평가자에게 보여줄 곳**
+
+`index.html`에서 `<header>`, `<nav>`, `<main>`을 먼저 보여줍니다. 이어서 프로젝트 `<section>` 안에 카드마다 `<article>`이 들어 있는 부분을 보여줍니다. [상단·메뉴·본문 코드 (`index.html` 13~22줄)](https://github.com/damagez7788-cyber/codyssey-main-mission-1-1/blob/main/index.html#L13-L22) · [프로젝트 구역과 카드 (`index.html` 34~37줄)](https://github.com/damagez7788-cyber/codyssey-main-mission-1-1/blob/main/index.html#L34-L37)
+
+### 2. Flexbox와 Grid의 차이와 사용 기준
+
+**Flexbox**는 여러 요소를 가로나 세로 **한 방향을 기준으로** 정렬할 때 사용합니다. 저는 상단의 로고, 메뉴, 버튼을 한 줄에 나란히 놓기 위해 `.nav-wrap`에 Flexbox를 사용했습니다.
+
+**Grid**는 여러 요소를 **행과 열이 있는 칸**에 배치할 때 사용합니다. 저는 현장노트·자재 관리·근무 정산 카드를 일정한 간격으로 배치하기 위해 `.project-grid`에 Grid를 사용했습니다. 화면이 넓으면 카드가 여러 열에 놓이고, 화면을 좁히면 들어갈 수 있는 열 수에 맞춰 아래로 내려갑니다.
+
+**평가자에게 보여줄 곳**
+
+공개 페이지의 상단 메뉴와 프로젝트 카드를 보여주고 브라우저 창을 좁혀 카드 배치가 바뀌는 것을 보여줍니다. 코드에서는 `.nav-wrap`의 `display: flex`와 `.project-grid`의 `display: grid`를 가리킵니다. [공개 페이지](https://damagez7788-cyber.github.io/codyssey-main-mission-1-1/) · [CSS 배치 코드 (`style.css` 3줄)](https://github.com/damagez7788-cyber/codyssey-main-mission-1-1/blob/main/css/style.css#L3)
+
+### 3. `querySelector`로 버튼을 찾고 `addEventListener`로 클릭 동작 연결하기
+
+**DOM**은 브라우저가 버튼이나 메뉴 같은 HTML 요소를 JavaScript로 찾아 바꿀 수 있게 만든 구조입니다. `querySelector`는 그 구조에서 **원하는 조건에 맞는 첫 번째 요소를 찾는 명령**입니다. 저는 `querySelector`를 짧게 부르는 `# 강준권의 작업 노트
+
+코디세이 본과정 **1-1 나를 소개하는 웹페이지 처음부터 만들기** 결과물입니다.
+제출자: 강준권.
+ 함수를 만들고, `$('#menu')`로 메뉴 버튼을 찾아 `menuButton`에 담았습니다.
+
+버튼을 찾은 뒤에는 `addEventListener`로 **그 버튼을 눌렀을 때 할 일**을 연결했습니다. 메뉴 버튼에서 클릭이 일어나면 `setMenu()`가 실행돼 메뉴를 열거나 닫습니다.
+
+**평가자에게 보여줄 곳**
+
+`app.js`에서 `$('#menu')`로 버튼을 찾는 줄을 먼저 보여준 뒤, `menuButton.addEventListener('click', …)`로 클릭 동작을 연결한 줄을 보여줍니다. [버튼 찾기 (`app.js` 2~6줄)](https://github.com/damagez7788-cyber/codyssey-main-mission-1-1/blob/main/js/app.js#L2-L6) · [클릭 연결 (`app.js` 35줄)](https://github.com/damagez7788-cyber/codyssey-main-mission-1-1/blob/main/js/app.js#L35)
+
+### 4. 화살표 함수, 구조분해 할당, `filter`와 `map`을 사용한 이유
+
+**화살표 함수**는 `=>` 기호로 함수를 쓰는 방법입니다. 저는 메뉴 버튼을 눌렀을 때 실행할 동작이 짧아서, 클릭을 연결하는 줄에 `() => setMenu(!state.menuOpen)`이라고 바로 적었습니다.
+
+**구조분해 할당**은 값이 여러 개 들어 있는 묶음에서 필요한 값을 이름으로 꺼내는 방법입니다. 연락 양식의 검사 함수 `validateContact({name, email, message})`에서는 입력값 묶음에서 이름·이메일·이야기를 각각 꺼내 검사했습니다.
+
+GitHub 저장소 목록은 두 단계로 처리했습니다. **`filter`**로 표시할 조건에 맞는 공개 저장소만 남기고, **`map`**으로 남은 저장소를 화면에 표시할 카드로 하나씩 바꿨습니다. 코드에서 **목록에서 고르는 일**과 **카드로 바꾸는 일**을 순서대로 읽을 수 있습니다.
+
+**평가자에게 보여줄 곳**
+
+클릭을 연결하는 줄에서 `=>`를, 입력 검사 함수에서 `{name, email, message}`를, 저장소 목록을 처리하는 줄에서 `.filter(…).map(…)`을 가리킵니다. [화살표 함수 (`app.js` 35줄)](https://github.com/damagez7788-cyber/codyssey-main-mission-1-1/blob/main/js/app.js#L35) · [구조분해 (`helpers.js` 1줄)](https://github.com/damagez7788-cyber/codyssey-main-mission-1-1/blob/main/js/helpers.js#L1) · [목록 처리 (`app.js` 107줄)](https://github.com/damagez7788-cyber/codyssey-main-mission-1-1/blob/main/js/app.js#L107)
+
+### 5. `fetch`와 `async/await`로 데이터를 가져오고 결과를 화면에 표시하기
+
+**`fetch`**는 다른 서버에 데이터를 요청하는 명령입니다. 저는 `loadRepos()`에서 GitHub에 공개 저장소 목록을 요청했습니다. 함수에 `async`를 붙이고, 그 안에서 `await fetch(…)`로 **응답이 도착한 뒤 다음 단계로 넘어가도록** 했습니다. 응답을 기다리는 동안에도 브라우저에는 진행 안내가 표시됩니다.
+
+요청을 보낼 때는 **불러오는 중**이라는 문구를 띄우고 버튼을 잠시 비활성화했습니다. 목록을 받으면 **저장소 개수와 카드**가 표시됩니다. 요청에 성공했지만 표시할 항목이 없으면 **공개 저장소가 없다는 안내**가 나옵니다. 연결 실패나 요청 시간 초과가 생기면 **오류 메시지와 다시 시도할 방법**을 보여줍니다.
+
+**평가자에게 보여줄 곳**
+
+공개 페이지의 **GitHub 공개 저장소**에서 **새로 불러오기**를 눌러 카드가 표시되는 것을 보여줍니다. 빈 목록과 오류 처리는 `loadRepos()` 코드에서 짚어 설명할 수 있습니다. [공개 페이지의 프로젝트 구역](https://damagez7788-cyber.github.io/codyssey-main-mission-1-1/#projects) · [요청과 결과 처리 (`app.js` 96~120줄)](https://github.com/damagez7788-cyber/codyssey-main-mission-1-1/blob/main/js/app.js#L96-L120) · [문구와 카드 표시 (`app.js` 77~82줄)](https://github.com/damagez7788-cyber/codyssey-main-mission-1-1/blob/main/js/app.js#L77-L82) · [실제 목록 확인 기록 (`browser-checks.md` 11줄)](https://github.com/damagez7788-cyber/codyssey-main-mission-1-1/blob/main/evidence/browser-checks.md#L11)
+
+### 6. 모바일 메뉴에서 이벤트 → 상태 변경 → DOM 업데이트가 이어지는 과정
+
+모바일 화면에서 **메뉴 버튼을 누르면 클릭 이벤트**가 발생하고, `addEventListener`에 연결된 `setMenu()`가 실행됩니다. 메뉴가 닫혀 있으면 이 함수가 `state.menuOpen`을 `false`에서 `true`로 바꿉니다. 이 값이 **메뉴가 열려 있는지를 기억하는 상태**입니다.
+
+이어서 `navigation.classList.toggle('open', open)`이 메뉴 요소에 `open` 클래스를 붙입니다. **이 줄이 DOM을 업데이트하는 부분입니다.** CSS가 `open` 클래스가 있는 메뉴를 화면에 표시합니다. 버튼을 한 번 더 누르면 상태가 `false`로 바뀌고 `open` 클래스가 빠지면서 메뉴가 닫힙니다.
+
+이처럼 **사용자의 행동으로 상태가 바뀌고, 그 상태에 맞춰 화면이 갱신되는 흐름**이 React에서 배우는 상태와 렌더링의 기초입니다.
+
+**평가자에게 보여줄 곳**
+
+브라우저 창을 좁혀 메뉴를 열고 닫은 뒤, `app.js`에서 35줄 → 30줄 → 31줄 순서로 가리킵니다. [이벤트 연결 (35줄)](https://github.com/damagez7788-cyber/codyssey-main-mission-1-1/blob/main/js/app.js#L35) · [상태 변경 (30줄)](https://github.com/damagez7788-cyber/codyssey-main-mission-1-1/blob/main/js/app.js#L30) · [DOM 업데이트 (31줄)](https://github.com/damagez7788-cyber/codyssey-main-mission-1-1/blob/main/js/app.js#L31) · [모바일 메뉴 확인 기록 (`browser-checks.md` 6줄)](https://github.com/damagez7788-cyber/codyssey-main-mission-1-1/blob/main/evidence/browser-checks.md#L6)
+
 ## 목적과 내용
 
 현장과 생활의 문제를 AI와 소프트웨어로 해결하는 학습자의 소개 페이지입니다. 현장노트·자재 관리·근무 정산 프로젝트의 목적을 소개합니다. 실제 고객 자료는 사용하지 않았으며 카드 이미지는 HTML/CSS로 그린 **개념 그림**입니다. 실제 배포 화면이나 검증 완료 증거로 표현하지 않습니다. 사용자의 경력 기간·숙련도 수치·개인 전화번호를 임의로 만들지 않았습니다.
