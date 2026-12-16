@@ -29,15 +29,17 @@ HTML에서 **시맨틱 태그**는 페이지의 각 부분이 어떤 역할을 �
 
 공개 페이지의 상단 메뉴와 프로젝트 카드를 보여주고 브라우저 창을 좁혀 카드 배치가 바뀌는 것을 보여줍니다. 코드에서는 `.nav-wrap`의 `display: flex`와 `.project-grid`의 `display: grid`를 가리킵니다. [공개 페이지](https://damagez7788-cyber.github.io/codyssey-main-mission-1-1/) · [CSS 배치 코드 (`style.css` 3줄)](https://github.com/damagez7788-cyber/codyssey-main-mission-1-1/blob/main/css/style.css#L3)
 
-### 3. `querySelector`로 버튼을 찾고 `addEventListener`로 클릭 동작 연결하기
+### 3. 메뉴 버튼을 찾아 클릭 동작 연결하기
 
-**DOM**은 브라우저가 버튼이나 메뉴 같은 HTML 요소를 JavaScript로 찾아 바꿀 수 있게 만든 구조입니다. `querySelector`는 그 구조에서 **원하는 조건에 맞는 첫 번째 요소를 찾는 명령**입니다. 저는 `querySelector`를 짧게 부르는 `$` 함수를 만들고, `$('#menu')`로 메뉴 버튼을 찾아 `menuButton`에 담았습니다.
+모바일 메뉴를 만들려면 **버튼을 먼저 찾고, 그 버튼을 눌렀을 때 할 일을 연결**합니다.
 
-버튼을 찾은 뒤에는 `addEventListener`로 **그 버튼을 눌렀을 때 할 일**을 연결했습니다. 메뉴 버튼에서 클릭이 일어나면 `setMenu()`가 실행돼 메뉴를 열거나 닫습니다.
+먼저 `querySelector('#menu')`로 HTML에서 `id="menu"`라는 이름표가 붙은 버튼을 찾습니다. 이 프로젝트에서는 `querySelector`를 짧게 쓰려고 `$`라는 함수를 만들어 `$('#menu')`로 같은 버튼을 찾았습니다. 이렇게 JavaScript가 버튼이나 메뉴를 찾고 바꿀 수 있는 페이지 구조를 **DOM**이라고 합니다.
+
+그다음 `addEventListener`로 찾은 버튼에 **“클릭하면 `setMenu()`를 실행해”**라고 연결합니다. `setMenu()`는 현재 메뉴가 닫혀 있으면 열고, 열려 있으면 닫습니다.
 
 **평가자에게 보여줄 곳**
 
-`app.js`에서 `$('#menu')`로 버튼을 찾는 줄을 먼저 보여준 뒤, `menuButton.addEventListener('click', …)`로 클릭 동작을 연결한 줄을 보여줍니다. [버튼 찾기 (`app.js` 2~6줄)](https://github.com/damagez7788-cyber/codyssey-main-mission-1-1/blob/main/js/app.js#L2-L6) · [클릭 연결 (`app.js` 35줄)](https://github.com/damagez7788-cyber/codyssey-main-mission-1-1/blob/main/js/app.js#L35)
+`app.js`의 2~5줄에서 메뉴 버튼을 찾는 코드를 보여주고, 35줄에서 클릭했을 때 할 일을 연결한 코드를 짚습니다. [버튼 찾기 (`app.js` 2~5줄)](https://github.com/damagez7788-cyber/codyssey-main-mission-1-1/blob/main/js/app.js#L2-L5) · [클릭 연결 (`app.js` 35줄)](https://github.com/damagez7788-cyber/codyssey-main-mission-1-1/blob/main/js/app.js#L35)
 
 ### 4. 화살표 함수, 구조분해 할당, `filter`와 `map`을 사용한 이유
 
