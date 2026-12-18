@@ -5,7 +5,7 @@
 
 ## 과제 목표와 확인 위치
 
-과제 목표 6개를 안내문과 같은 순서로 정리했습니다. 각 항목 끝의 **평가자에게 보여줄 곳**에서 관련 코드를 찾을 수 있습니다. 화면 시연에는 [공개 자기소개 페이지](https://damagez7788-cyber.github.io/codyssey-main-mission-1-1/)를 사용합니다.
+[공개 자기소개 페이지](https://damagez7788-cyber.github.io/codyssey-main-mission-1-1/)에서 확인할 수 있는 여섯 가지 과제 목표를 안내문 순서대로 정리했습니다. 각 항목의 안내에 따라 화면에서 기능을 확인한 뒤, 링크를 누르면 그 기능을 구현한 코드가 열립니다.
 
 ### 1. HTML 시맨틱 태그를 사용한 이유와 페이지 구조를 나눈 기준
 
@@ -15,9 +15,14 @@ HTML에서 **시맨틱 태그**는 페이지의 각 부분이 어떤 역할을 �
 
 프로젝트 구역 안의 현장노트·자재 관리·근무 정산 카드는 각각 `<article>`로 묶었습니다. **`<article>`은 따로 떼어 읽어도 내용을 이해할 수 있는 항목 하나**를 나타냅니다. 현장노트 카드에는 제목과 설명이 함께 있어 카드 하나만 봐도 어떤 프로젝트인지 알 수 있습니다. 그래서 프로젝트 전체 구역에는 `<section>`, 개별 프로젝트 카드에는 `<article>`을 사용했습니다.
 
-**평가자에게 보여줄 곳**
+**구현 내용 및 확인 방법**
 
-`index.html`에서 `<header>`, `<nav>`, `<main>`을 먼저 보여줍니다. 이어서 프로젝트 `<section>` 안에 카드마다 `<article>`이 들어 있는 부분을 보여줍니다. [상단·메뉴·본문 코드 (`index.html` 13~22줄)](https://github.com/damagez7788-cyber/codyssey-main-mission-1-1/blob/main/index.html#L13-L22) · [프로젝트 구역과 카드 (`index.html` 34~37줄)](https://github.com/damagez7788-cyber/codyssey-main-mission-1-1/blob/main/index.html#L34-L37)
+[자기소개 페이지](https://damagez7788-cyber.github.io/codyssey-main-mission-1-1/) 상단에서 **프로젝트**를 누르면 세 개의 카드가 있는 구역으로 이동합니다. `index.html`에서 메뉴 링크의 `href="#projects"`와 도착할 구역의 `id="projects"`를 비교해 보세요. 그 구역 안에 프로젝트별로 `<article>`이 하나씩 있습니다.
+
+**관련 소스코드**
+
+- [상단·이동 메뉴·본문 · `index.html` 13~22줄](https://github.com/damagez7788-cyber/codyssey-main-mission-1-1/blob/main/index.html#L13-L22)
+- [프로젝트 구역과 개별 카드 · `index.html` 34~37줄](https://github.com/damagez7788-cyber/codyssey-main-mission-1-1/blob/main/index.html#L34-L37)
 
 ### 2. Flexbox와 Grid의 차이와 사용 기준
 
@@ -25,9 +30,13 @@ HTML에서 **시맨틱 태그**는 페이지의 각 부분이 어떤 역할을 �
 
 **Grid**는 여러 요소를 **행과 열이 있는 칸**에 배치할 때 사용합니다. 저는 현장노트·자재 관리·근무 정산 카드를 일정한 간격으로 배치하기 위해 `.project-grid`에 Grid를 사용했습니다. 화면이 넓으면 카드가 여러 열에 놓이고, 화면을 좁히면 들어갈 수 있는 열 수에 맞춰 아래로 내려갑니다.
 
-**평가자에게 보여줄 곳**
+**구현 내용 및 확인 방법**
 
-공개 페이지의 상단 메뉴와 프로젝트 카드를 보여주고 브라우저 창을 좁혀 카드 배치가 바뀌는 것을 보여줍니다. 코드에서는 `.nav-wrap`의 `display: flex`와 `.project-grid`의 `display: grid`를 가리킵니다. [공개 페이지](https://damagez7788-cyber.github.io/codyssey-main-mission-1-1/) · [CSS 배치 코드 (`style.css` 3줄)](https://github.com/damagez7788-cyber/codyssey-main-mission-1-1/blob/main/css/style.css#L3)
+[프로젝트 구역](https://damagez7788-cyber.github.io/codyssey-main-mission-1-1/#projects)을 열고 브라우저 창을 천천히 좁혀 보세요. 상단의 로고와 버튼은 한 줄에 남고, 프로젝트 카드는 너비가 부족해지면 다음 줄로 내려갑니다. CSS에서 상단은 `.nav-wrap`의 `display:flex`, 카드 구역은 `.project-grid`의 `display:grid`로 구분할 수 있습니다.
+
+**관련 소스코드**
+
+- [상단과 카드 배치, 화면 너비별 메뉴 설정 · `css/style.css` 3~5줄](https://github.com/damagez7788-cyber/codyssey-main-mission-1-1/blob/main/css/style.css#L3-L5)
 
 ### 3. 메뉴 버튼을 찾아 클릭 동작 연결하기
 
@@ -37,9 +46,15 @@ HTML에서 **시맨틱 태그**는 페이지의 각 부분이 어떤 역할을 �
 
 그다음 `addEventListener`로 찾은 버튼에 **“클릭하면 `setMenu()`를 실행해”**라고 연결합니다. `setMenu()`는 현재 메뉴가 닫혀 있으면 열고, 열려 있으면 닫습니다.
 
-**평가자에게 보여줄 곳**
+**구현 내용 및 확인 방법**
 
-`app.js`의 2~5줄에서 메뉴 버튼을 찾는 코드를 보여주고, 35줄에서 클릭했을 때 할 일을 연결한 코드를 짚습니다. [버튼 찾기 (`app.js` 2~5줄)](https://github.com/damagez7788-cyber/codyssey-main-mission-1-1/blob/main/js/app.js#L2-L5) · [클릭 연결 (`app.js` 35줄)](https://github.com/damagez7788-cyber/codyssey-main-mission-1-1/blob/main/js/app.js#L35)
+[자기소개 페이지](https://damagez7788-cyber.github.io/codyssey-main-mission-1-1/)를 휴대폰으로 열거나 창을 좁혀 **☰** 버튼을 누르면 소개·배우는 과정·프로젝트·연락하기 메뉴가 나타납니다. HTML에 적힌 `id="menu"`와 JavaScript의 `$('#menu')`가 같은 버튼을 가리킵니다. `app.js` 35줄에서 이 버튼에 연결한 클릭 동작을 확인할 수 있습니다.
+
+**관련 소스코드**
+
+- [메뉴와 버튼 · `index.html` 16~17줄](https://github.com/damagez7788-cyber/codyssey-main-mission-1-1/blob/main/index.html#L16-L17)
+- [버튼 찾기 · `js/app.js` 2~5줄](https://github.com/damagez7788-cyber/codyssey-main-mission-1-1/blob/main/js/app.js#L2-L5)
+- [클릭 연결 · `js/app.js` 35줄](https://github.com/damagez7788-cyber/codyssey-main-mission-1-1/blob/main/js/app.js#L35)
 
 ### 4. 화살표 함수, 구조분해 할당, `filter`와 `map`을 사용한 이유
 
@@ -47,11 +62,18 @@ HTML에서 **시맨틱 태그**는 페이지의 각 부분이 어떤 역할을 �
 
 **구조분해 할당**은 값이 여러 개 들어 있는 묶음에서 필요한 값을 이름으로 꺼내는 방법입니다. 연락 양식의 검사 함수 `validateContact({name, email, message})`에서는 입력값 묶음에서 이름·이메일·이야기를 각각 꺼내 검사했습니다.
 
-GitHub 저장소 목록은 두 단계로 처리했습니다. **`filter`**로 표시할 조건에 맞는 공개 저장소만 남기고, **`map`**으로 남은 저장소를 화면에 표시할 카드로 하나씩 바꿨습니다. 코드에서 **목록에서 고르는 일**과 **카드로 바꾸는 일**을 순서대로 읽을 수 있습니다.
+GitHub 저장소 목록은 두 단계로 처리했습니다. **`filter`**로 주소가 `https://github.com`에 속하는 공개 저장소만 남기고, **`map`**으로 남은 저장소를 화면에 표시할 카드로 하나씩 바꿨습니다. 코드에서 **목록에서 고르는 일**과 **카드로 바꾸는 일**을 순서대로 읽을 수 있습니다.
 
-**평가자에게 보여줄 곳**
+**구현 내용 및 확인 방법**
 
-클릭을 연결하는 줄에서 `=>`를, 입력 검사 함수에서 `{name, email, message}`를, 저장소 목록을 처리하는 줄에서 `.filter(…).map(…)`을 가리킵니다. [화살표 함수 (`app.js` 35줄)](https://github.com/damagez7788-cyber/codyssey-main-mission-1-1/blob/main/js/app.js#L35) · [구조분해 (`helpers.js` 1줄)](https://github.com/damagez7788-cyber/codyssey-main-mission-1-1/blob/main/js/helpers.js#L1) · [목록 처리 (`app.js` 107줄)](https://github.com/damagez7788-cyber/codyssey-main-mission-1-1/blob/main/js/app.js#L107)
+[연락하기](https://damagez7788-cyber.github.io/codyssey-main-mission-1-1/#contact)에서 입력칸을 비운 채 **입력 확인하기**를 누르면 이름·이메일·이야기마다 다른 안내가 나옵니다. 이 양식은 입력 형식만 검사하며 이메일을 보내지 않습니다. [프로젝트 구역](https://damagez7788-cyber.github.io/codyssey-main-mission-1-1/#projects)에서는 GitHub에서 받아 온 목록 중 조건에 맞는 저장소가 각각 한 장의 카드로 표시됩니다.
+
+**관련 소스코드**
+
+- [화살표 함수로 클릭 동작 연결 · `js/app.js` 35줄](https://github.com/damagez7788-cyber/codyssey-main-mission-1-1/blob/main/js/app.js#L35)
+- [입력값 세 가지를 꺼내 검사 · `js/helpers.js` 1~10줄](https://github.com/damagez7788-cyber/codyssey-main-mission-1-1/blob/main/js/helpers.js#L1-L10)
+- [저장소 주소 검사 · `js/helpers.js` 11~16줄](https://github.com/damagez7788-cyber/codyssey-main-mission-1-1/blob/main/js/helpers.js#L11-L16)
+- [저장소를 고른 뒤 카드로 변환 · `js/app.js` 107줄](https://github.com/damagez7788-cyber/codyssey-main-mission-1-1/blob/main/js/app.js#L107)
 
 ### 5. `fetch`와 `async/await`로 데이터를 가져오고 결과를 화면에 표시하기
 
@@ -59,9 +81,14 @@ GitHub 저장소 목록은 두 단계로 처리했습니다. **`filter`**로 표
 
 요청을 보낼 때는 **불러오는 중**이라는 문구를 띄우고 버튼을 잠시 비활성화했습니다. 목록을 받으면 **저장소 개수와 카드**가 표시됩니다. 요청에 성공했지만 표시할 항목이 없으면 **공개 저장소가 없다는 안내**가 나옵니다. 연결 실패나 요청 시간 초과가 생기면 **오류 메시지와 다시 시도할 방법**을 보여줍니다.
 
-**평가자에게 보여줄 곳**
+**구현 내용 및 확인 방법**
 
-공개 페이지의 **GitHub 공개 저장소**에서 **새로 불러오기**를 눌러 카드가 표시되는 것을 보여줍니다. 빈 목록과 오류 처리는 `loadRepos()` 코드에서 짚어 설명할 수 있습니다. [공개 페이지의 프로젝트 구역](https://damagez7788-cyber.github.io/codyssey-main-mission-1-1/#projects) · [요청과 결과 처리 (`app.js` 96~120줄)](https://github.com/damagez7788-cyber/codyssey-main-mission-1-1/blob/main/js/app.js#L96-L120) · [문구와 카드 표시 (`app.js` 77~82줄)](https://github.com/damagez7788-cyber/codyssey-main-mission-1-1/blob/main/js/app.js#L77-L82) · [실제 목록 확인 기록 (`browser-checks.md` 11줄)](https://github.com/damagez7788-cyber/codyssey-main-mission-1-1/blob/main/evidence/browser-checks.md#L11)
+[프로젝트 구역의 GitHub 작업 기록](https://damagez7788-cyber.github.io/codyssey-main-mission-1-1/#projects)에서 **새로 불러오기**를 누르면 요청이 끝날 때까지 버튼이 잠시 비활성화됩니다. 응답이 빠르면 로딩 문구는 짧게 보일 수 있습니다. 조회가 끝나면 표시된 개수와 카드 수가 일치하는지 확인합니다. [공개 저장소 조회 기록](https://github.com/damagez7788-cyber/codyssey-main-mission-1-1/blob/main/evidence/browser-checks.md?plain=1#L11)
+
+**관련 소스코드**
+
+- [문구와 카드 표시 · `js/app.js` 77~82줄](https://github.com/damagez7788-cyber/codyssey-main-mission-1-1/blob/main/js/app.js#L77-L82)
+- [데이터 요청과 성공·빈 목록·실패 처리 · `js/app.js` 96~120줄](https://github.com/damagez7788-cyber/codyssey-main-mission-1-1/blob/main/js/app.js#L96-L120)
 
 ### 6. 모바일 메뉴에서 이벤트 → 상태 변경 → DOM 업데이트가 이어지는 과정
 
@@ -71,9 +98,15 @@ GitHub 저장소 목록은 두 단계로 처리했습니다. **`filter`**로 표
 
 이처럼 **사용자의 행동으로 상태가 바뀌고, 그 상태에 맞춰 화면이 갱신되는 흐름**이 React에서 배우는 상태와 렌더링의 기초입니다.
 
-**평가자에게 보여줄 곳**
+**구현 내용 및 확인 방법**
 
-브라우저 창을 좁혀 메뉴를 열고 닫은 뒤, `app.js`에서 35줄 → 30줄 → 31줄 순서로 가리킵니다. [이벤트 연결 (35줄)](https://github.com/damagez7788-cyber/codyssey-main-mission-1-1/blob/main/js/app.js#L35) · [상태 변경 (30줄)](https://github.com/damagez7788-cyber/codyssey-main-mission-1-1/blob/main/js/app.js#L30) · [DOM 업데이트 (31줄)](https://github.com/damagez7788-cyber/codyssey-main-mission-1-1/blob/main/js/app.js#L31) · [모바일 메뉴 확인 기록 (`browser-checks.md` 6줄)](https://github.com/damagez7788-cyber/codyssey-main-mission-1-1/blob/main/evidence/browser-checks.md#L6)
+화면을 좁혀 **☰** 버튼을 두 번 눌러 보세요. 첫 번째 클릭에는 메뉴가 열리고 두 번째 클릭에는 닫힙니다. 코드에서는 **클릭 감지(35줄) → 열림 상태 기록(30줄) → 메뉴 표시 변경(31줄)** 순서로 따라가면 됩니다. 32~33줄에서는 화면 읽기 프로그램도 현재 상태와 버튼 동작을 알 수 있도록 안내 정보를 바꿉니다. [모바일 메뉴 확인 기록](https://github.com/damagez7788-cyber/codyssey-main-mission-1-1/blob/main/evidence/browser-checks.md?plain=1#L6)
+
+**관련 소스코드**
+
+- [클릭 이벤트 · `js/app.js` 35줄](https://github.com/damagez7788-cyber/codyssey-main-mission-1-1/blob/main/js/app.js#L35)
+- [열림 상태와 메뉴 표시 변경 · `js/app.js` 29~34줄](https://github.com/damagez7788-cyber/codyssey-main-mission-1-1/blob/main/js/app.js#L29-L34)
+- [메뉴 표시 규칙 · `css/style.css` 3~5줄](https://github.com/damagez7788-cyber/codyssey-main-mission-1-1/blob/main/css/style.css#L3-L5)
 
 ## 목적과 내용
 
